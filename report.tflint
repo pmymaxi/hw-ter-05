@@ -1,0 +1,60 @@
+8 issue(s) found:
+
+Warning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)
+
+  on main.tf line 51:
+  51:          subnet_id = module.vpc["${var.conf_root_cl.vpc_network}"].subnet_id["${var.conf_root_cl.vpc_network}-${p.zone}"]
+
+Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_deprecated_interpolation.md
+
+Warning: Missing version constraint for provider "local" in `required_providers` (terraform_required_providers)
+
+  on outputs.tf line 18:
+  18: data "local_file" "cluster_info" {
+
+Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_required_providers.md
+
+Warning: Missing version constraint for provider "null" in `required_providers` (terraform_required_providers)
+
+  on outputs.tf line 23:
+  23: resource "null_resource" "yc_console_cluster" {
+
+Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_required_providers.md
+
+Warning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)
+
+  on outputs.tf line 42:
+  42:     always_run = "${timestamp()}"
+
+Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_deprecated_interpolation.md
+
+Warning: Missing version constraint for provider "yandex" in `required_providers` (terraform_required_providers)
+
+  on providers.tf line 3:
+   3:     yandex = {
+   4:       source = "yandex-cloud/yandex"
+   5:     }
+
+Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_required_providers.md
+
+Warning: [Fixable] variable "vm_web_name" is declared but not used (terraform_unused_declarations)
+
+  on variables.tf line 50:
+  50: variable "vm_web_name" {
+
+Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_unused_declarations.md
+
+Warning: [Fixable] variable "vm_db_name" is declared but not used (terraform_unused_declarations)
+
+  on variables.tf line 57:
+  57: variable "vm_db_name" {
+
+Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_unused_declarations.md
+
+Warning: Missing version constraint for provider "vault" in `required_providers` (terraform_required_providers)
+
+  on vault.tf line 2:
+   2: data "vault_generic_secret" "pass_db" {
+
+Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_required_providers.md
+
