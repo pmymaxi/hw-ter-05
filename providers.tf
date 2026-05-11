@@ -24,7 +24,7 @@ terraform {
   backend "s3" {
     bucket = "dops-tfstate"
     key    = "hw-05/terraform.tfstate"
-    region = "ru-central1-a"
+    region = "ru-central1a"
 
     # Встроенный механизм блокировок (Terraform >= 1.6)
     # Не требует отдельной базы данных!
