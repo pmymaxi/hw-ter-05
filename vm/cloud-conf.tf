@@ -31,15 +31,3 @@ data "external" "passwd_hash" {
 EOT
   ]
 }
-
-/* Метод с файлом
-# Строим HASH пароля для passwd, чтобы при выводе не светился пароль а передовался HASH
-resource "null_resource" "gen_passwd" {
-  provisioner "local-exec" {
-    command    = <<EOT
-    echo "${local.passwd}" | openssl passwd -6 -stdin > ${abspath(path.module)}/passwd.key
-     EOT
-    on_failure = continue
-  }
-}
-*/

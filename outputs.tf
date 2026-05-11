@@ -42,27 +42,3 @@ resource "null_resource" "yc_console_cluster" {
     always_run = timestamp()
   }
 }
-
-/*
-#Считываем secret по path in vault для последующего вывода в output
-data "vault_generic_secret" "vault_example"{
- path = "secret/example"
-}
-
-# Тест вывода пароля из vault
-output "vault_example" {
- value = "${nonsensitive(data.vault_generic_secret.vault_example.data)}"
-}
-
-# создаем ресурс для отправки сприска паролей key=>value for json в vault
-resource "vault_generic_secret" "example" {
-  path = "secret/my-secret"
-
-  data_json = <<EOT
-{
-  "bd":   "passdb",
-  "user": "passuser"
-}
-EOT
-}
-*/

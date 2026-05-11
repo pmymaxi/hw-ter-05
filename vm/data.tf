@@ -15,12 +15,3 @@ locals {
 locals {
   vms_ssh_public_root_key = file(pathexpand("~/.ssh/id_ed25519.pub"))
 }
-
-
-/*
-module.vpc[each.value.vpc_network].network_id
-[module.vpc[each.value.vpc_network].subnet_id["${var.vpc.dev.vpc_sub_name}-${each.value.subnet_zones[0]}"]]
-
-
-data.terraform_remote_state.NAME.outputs.VALUE
-*/

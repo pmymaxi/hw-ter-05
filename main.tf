@@ -1,27 +1,3 @@
-/*
-resource "yandex_vpc_network" "develop" {
-  name = var.vpc_name
-}
-resource "yandex_vpc_subnet" "develop" {
-  name           = var.vpc_name
-  zone           = var.default_zone
-  network_id     = yandex_vpc_network.develop.id
-  v4_cidr_blocks = var.default_cidr
-}
-*/
-/*
-module "vpc_prod" {
-  source       = "./vpc"
-  vpc_sub_name = var.vpc.vpc_prod.vpc_sub_name
-  subnets      = var.vpc.vpc_prod.subnets
-}
-module "vpc_dev" {
-  source       = "./vpc"
-  vpc_sub_name = var.vpc.vpc_dev.vpc_sub_name
-  subnets      = var.vpc.vpc_dev.subnets
-}
-*/
-
 # Передаем параметры local модулю для создания network and subnet
 module "vpc" {
   for_each     = var.vpc
