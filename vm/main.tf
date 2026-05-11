@@ -2,7 +2,7 @@
 module "vm_module_external" {
   for_each = var.vm_module
 
-  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=main" # В var не добавляем так как источник должен быть определен заранее
+  source         = "git::https://github.com/udjin10/yandex_compute_instance.git?ref=main?ref=4421e3a" # В var не добавляем так как источник должен быть определен заранее, железно указываем версию модуля через commit или tag
   env_name       = each.value.env_name
   network_id     = local.network[each.value.vpc_network].network_id
   subnet_zones   = each.value.subnet_zones # tolist look at tfvars

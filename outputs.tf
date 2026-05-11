@@ -1,28 +1,28 @@
- # Выводим информацию о network and subnet
+# Выводим информацию о network and subnet
 output "subnet" {
   value = {
     network = module.vpc
-    }
+  }
 }
- # Выводим информацию о vp
+# Выводим информацию о vp
 output "vpc_cloud_net" {
   value = var.vpc
 }
 
 # Выводим log файл вывода из yc console
 output "yc_console" {
-  value = data.local_file.cluster_info.content   
+  value = data.local_file.cluster_info.content
 }
 
 # Читаем log файл вывода из yc console
 data "local_file" "cluster_info" {
-  depends_on = [ null_resource.yc_console_cluster ]
-  filename = "${path.module}/output.log"
+  depends_on = [null_resource.yc_console_cluster]
+  filename   = "${path.module}/output.log"
 }
 # Формируем log файл вывода из yc console
 resource "null_resource" "yc_console_cluster" {
-  count = var.cluster_create ? 1 : 0 
-  depends_on = [ module.mdb_mysql_cluster ]
+  count      = var.cluster_create ? 1 : 0
+  depends_on = [module.mdb_mysql_cluster]
   provisioner "local-exec" {
     command = <<EOT
     set -e
@@ -39,7 +39,7 @@ resource "null_resource" "yc_console_cluster" {
     EOT
   }
   triggers = {
-    always_run = "${timestamp()}"
+    always_run = timestamp()
   }
 }
 

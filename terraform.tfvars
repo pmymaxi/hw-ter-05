@@ -29,20 +29,20 @@ vpc = {
 
 # Cluster mysql db
 
-  conf_root_cl = {
-    name                = "example"
-    environment         = "PRESTABLE"
-    vpc_network         = "prod"
-    high_availability   = true
-    version             = "8.0"
-    deletion_protection = false
-    resources = {
-      resource_preset_id = "c3-c2-m4"
-      disk_type_id       = "network-ssd"
-      disk_size          = 10
-    }
-    host = [
-      {
+conf_root_cl = {
+  name                = "example"
+  environment         = "PRESTABLE"
+  vpc_network         = "prod"
+  high_availability   = true
+  version             = "8.0"
+  deletion_protection = false
+  resources = {
+    resource_preset_id = "c3-c2-m4"
+    disk_type_id       = "network-ssd"
+    disk_size          = 10
+  }
+  host = [
+    {
       zone             = "ru-central1-b"
       assign_public_ip = true
       backup_priority  = 0
@@ -54,14 +54,14 @@ vpc = {
       backup_priority  = 0
       priority         = 0
     }
-    ]
+  ]
 
-  }
+}
 
-  conf_root_db = {
-    name = "test"
-    }
-  conf_root_user = {
-    name = "app"
-    roles = ["ALL"]
-  }
+conf_root_db = {
+  name = "test"
+}
+conf_root_user = {
+  name  = "app"
+  roles = ["ALL"]
+}
