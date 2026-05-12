@@ -25,9 +25,6 @@ terraform {
     bucket = "dops-tfstate"
     key    = "hw-05/terraform.tfstate"
     region = "ru-central1a"
-
-    # Встроенный механизм блокировок (Terraform >= 1.6)
-    # Не требует отдельной базы данных!
     use_lockfile = true
 
     endpoints = {

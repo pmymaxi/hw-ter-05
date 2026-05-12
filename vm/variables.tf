@@ -2,6 +2,15 @@ variable "VAULT_TOKEN" {
   type = string
   sensitive = true
 }
+variable "access_key" {
+  type = string
+  sensitive = true
+}
+variable "secret_key" {
+  type = string
+  sensitive = true
+}
+
 ###cloud vars
 variable "cloud_id" {
   type        = string
@@ -12,6 +21,7 @@ variable "folder_id" {
   type        = string
   description = "https://cloud.yandex.ru/docs/resource-manager/operations/folder/get-id"
 }
+
 
 
 variable "default_zone" {

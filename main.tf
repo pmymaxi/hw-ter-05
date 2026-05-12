@@ -1,3 +1,10 @@
+# Создание bucket and service account
+module "s3" {
+  source = "./s3"
+  folder_id = var.folder_id
+  sa_name = var.service_account
+  bucket = var.create_bucket
+}
 # Передаем параметры local модулю для создания network and subnet
 module "vpc" {
   for_each     = var.vpc

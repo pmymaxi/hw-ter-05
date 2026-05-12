@@ -65,3 +65,16 @@ conf_root_user = {
   name  = "app"
   roles = ["ALL"]
 }
+
+# Service account
+service_account = {
+  name = "sa-dev"
+  role = "storage.admin"
+}
+# Bucket
+create_bucket = {
+    id_length    = 4 # Длина id бакета
+    prefix       = "dev" # Префикс имени бакета ( формируется prefix-id_lenght random)
+    max_size     = 10485760
+    vers_enabled = true
+  }

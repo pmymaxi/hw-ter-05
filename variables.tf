@@ -29,7 +29,6 @@ variable "vpc" {
       cidr = string
     }))
   }))
-
 }
 
 variable "conf_root_cl" {
@@ -71,6 +70,68 @@ variable "conf_root_user" {
 # Permission to create a cluster db yandex mdb
 variable "cluster_create" {
   type        = bool
-  default     = true
+  default     = false
   description = "Create cluster db"
 }
+
+# Create service account
+variable "service_account" {
+  type = object({
+    name = string
+    role = string 
+  })
+  
+}
+# Bucket
+variable "create_bucket" {
+  type = object({
+    id_length = number
+    prefix    = string
+    max_size  = number
+    vers_enabled = bool
+  })  
+}
+
+/*
+variable "val_ip" {
+  type = list(string)
+  description = "dkfpdfokdpskf"
+  default =  ["192.168.0.1", "1.1.1.1", "127.0.0.1"] 
+
+validation {
+  condition = alltrue([ 
+    for ip in var.val_ip :
+    can(cidrhost("${ip}/24", 1))
+    ])
+  error_message = "Не верный IP"
+}
+}
+
+variable "text" {
+  type        = string
+  description = "любаЯ строка"
+
+  validation {
+    condition =  var.text == lower(var.text)
+    error_message = "Строка содержит символов верхнего регистра"
+  }
+}
+
+variable "bool_test" {
+    description="Who is better Connor or Duncan?"
+    type = object({
+        Dunkan = optional(bool)
+        Connor = optional(bool)
+    })
+
+    default = {
+        Dunkan = true
+        Connor = true
+    }
+
+    validation {
+        error_message = "There can be only one MacLeod"
+        condition = ((var.bool_test.Dunkan ? 1 : 0) + (var.bool_test.Connor ? 1 : 0)) == 1
+    }
+}
+*/
